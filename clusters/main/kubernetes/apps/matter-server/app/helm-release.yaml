@@ -32,6 +32,14 @@ spec:
       pullPolicy: IfNotPresent
     global:
       stopAll: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${S3_ENDPOINT_URL}"
+        bucket: "${S3_BUCKET}-matterserver"
+        accessKey: "${S3_ACCESS_KEY}"
+        secretKey: "${S3_SECRET_KEY}"
+        encrKey: "${S3_ENCRYPTION_KEY}"
     service:
       main:
         enabled: true
@@ -43,6 +51,18 @@ spec:
       data:
         enabled: true
         mountPath: "/data"
+        volsync:
+        - name: volsync
+          type: restic
+          credentials: backblaze
+          dest:
+            #VolSync Destination (Restore)
+            enabled: false
+          src:
+            #VolSync Source (Backup)
+            enabled: true
+            trigger:
+              schedule: 20 1 * * *
 
     securityContext:
       container:
