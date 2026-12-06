@@ -1,18 +1,11 @@
+# Clustertool
+/clustertool
+/clustertool.exe
+# Secrets
 age.agekey
-^clustertool.exe
-^clustertool*
-^clustertool
-*clustertool.exe
-clustertool.exe
-clustertool
-^forgetool.exe
-^forgetool*
-^forgetool
-*forgetool.exe
-forgetool
-sopssecret.yaml
-sopssecret*
-*sopssecret*
-mounts/
-ssh-public-key.txt
-.sops.yaml
+*.pub
+*.key
+*.decrypted~*.yaml
+# Kubernetes
+kubeconfig
+talosconfig
