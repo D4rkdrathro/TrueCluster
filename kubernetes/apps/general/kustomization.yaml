@@ -8,7 +8,7 @@ resources:
 - mosquitto/ks.yaml
 - frigate/ks.yaml
 #- nextcloud/ks.yaml
-- homepage/ks.yaml
+#- homepage/ks.yaml
 - traccar/ks.yaml
 - matter-server/ks.yaml
 #- ext-pikaraoke/ks.yaml
