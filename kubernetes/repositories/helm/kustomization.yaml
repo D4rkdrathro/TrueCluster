@@ -7,9 +7,11 @@ resources:
   - cilium.yaml
   - cnpg.yaml
   - home-ops-mirror.yaml
+  - intel.yaml
   - jetstack.yaml
   - metallb.yaml
   - node-feature-discovery.yaml
   - openebs.yaml
   - prometheus-community.yaml
+  - skyhook-io.yaml
   - truecharts.yaml
