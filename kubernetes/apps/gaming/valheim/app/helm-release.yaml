@@ -1,0 +1,107 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.9.0.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: valheim
+  namespace: valheim
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: valheim
+      version: 16.0.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+      interval: 15m
+  timeout: 20m
+  maxHistory: 3
+  driftDetection:
+    mode: warn
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    TZ: America/Los_Angeles
+    credentials:
+      backblaze:
+        type: s3
+        url: "${S3_ENDPOINT_URL}"
+        bucket: "${S3_BUCKET}-valheim"
+        accessKey: "${S3_ACCESS_KEY}"
+        secretKey: "${S3_SECRET_KEY}"
+        encrKey: "${S3_ENCRYPTION_KEY}"
+    service:
+#      main:
+#        integrations:
+#          metallb:
+#            enabled: true
+#        loadBalancerIP: ""
+      valheim:
+        integrations:
+          metallb:
+            enabled: true
+        loadBalancerIP: "${VALHEIM_IP}"
+    route:
+      main:
+        enabled: true
+        gateway: envoy-internal
+        gatewayNamespace: envoy-gateway
+        hostnames: 
+          - valheim.${DOMAIN_0}
+      supervisor:
+        enabled: true
+        gateway: envoy-internal
+        gatewayNamespace: envoy-gateway
+        hostnames:
+          - heimheim.${DOMAIN_0}
+    persistence:
+      data:
+        enabled: true
+        mountPath: "/opt/valheim"
+      config:
+        volsync:
+        - name: config
+          type: restic
+          credentials: backblaze
+          dest:
+            #VolSync Destination (Restore)
+            enabled: true
+          src:
+            #VolSync Source (Backup)
+            enabled: false
+    resources:
+      limits:
+        cpu: 2000m
+        memory: 6Gi
+      requests:
+        memory: 4Gi
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              env:
+                SERVER_NAME: Drathros Kingdom
+                WORLD_NAME: HeimHeimlich
+                SERVER_PUBLIC: false
+                UPDATE_INTERVAL: 10800
+                BACKUPS: true
+                BACKUPS_INTERVAL: 43200
+                BACKUPS_DIRECTORY: /backups
+                BACKUPS_MAX_AGE: 3
+                SUPERVISOR_HTTP_USER: ${VALHEIM_ADMIN}
+                SUPERVISOR_HTTP_PASS: ${VALHEIM_ADMIN_PASS}
+                SERVER_PASS: ${VALHEIM_SERVER_PASS}
+                ADMINLIST_IDS: ${VALHEIM_ADMIN_ID}

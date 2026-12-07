@@ -1,0 +1,79 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/websites/refs/heads/main/truecharts/public/schemas/helm-release/32.9.0.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: calibre-web-auto
+  namespace: calibre-web-auto
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 22.0.0
+      sourceRef:
+        kind: HelmRepository
+        name: truecharts
+        namespace: flux-system
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      stopAll: false
+    TZ: America/Los_Angeles
+    image:
+      repository: crocodilestick/calibre-web-automated
+      tag: v4.0.8@sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679
+      pullPolicy: IfNotPresent
+    route:
+      main:
+        enabled: true
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames: 
+          - booknook.${DOMAIN_0}
+    service:
+      main:
+        enabled: true
+        loadBalancerIP: ""
+        ports:
+          main:
+            port: 8083
+            targetPort: 8083
+        type: LoadBalancer
+
+    securityContext:
+      container:
+        readOnlyRootFilesystem: false
+        runAsGroup: 0
+        runAsUser: 0
+    workload:
+      main:
+        podSpec:
+          containers:
+            main:
+              fixedEnv:
+                PUID: 1000
+    persistence:
+      config:
+        enabled: true
+        mountPath: "/config"
+      library:
+        enabled: true
+        mountPath: "/calibre-library"
+      ingest:
+        enabled: true
+        type: nfs
+        path: /mnt/Ottvault/Media/calibre
+        mountPath: /cwa-book-ingest
+        server: ${NAS_IP}
