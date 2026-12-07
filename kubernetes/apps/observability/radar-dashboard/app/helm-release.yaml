@@ -53,3 +53,4 @@ spec:
       - deviceplugin.intel.com
       - valkey.io
       - nfd.k8s-sigs.io
+      - volsync.backube
