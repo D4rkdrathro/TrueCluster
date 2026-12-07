@@ -54,6 +54,7 @@ spec:
             enabled: true
             group: "Media"
             widget:
+              version: 2
               custom:
                 key: "${HP_API_JELLYFIN}"
     service:
