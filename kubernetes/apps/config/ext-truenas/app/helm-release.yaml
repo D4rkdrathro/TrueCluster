@@ -51,6 +51,6 @@ spec:
           type: KubernetesService
           kubernetesService:
             name: ext-truenas-external-service
-            port: 444          
+            port: 443          
           tls:
             insecureSkipVerify: true
