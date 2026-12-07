@@ -30,18 +30,6 @@ spec:
   uninstall:
     keepHistory: false
   values:
-#    service:
-#      main:
-#        enabled: true
-#        type: ClusterIP
-#        primary: true
-        #type: LoadBalancer
-        #loadBalancerIP: ${DASHBOARD_IP}
-#        ports:
-#          main:
-#            primary: true
-#            enabled: true
-#            port: 9280
     httpRoute:
       enabled: true
       parentRefs:
@@ -59,5 +47,5 @@ spec:
         all: false
         flux: true
         certManager: true
-    allowedHosts:
-      - "rdash.${DOMAIN_0}"
+#    allowedHosts:
+#      - "rdash.${DOMAIN_0}"
