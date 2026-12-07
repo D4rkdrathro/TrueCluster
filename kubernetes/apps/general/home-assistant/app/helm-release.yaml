@@ -44,15 +44,15 @@ spec:
 #     trusted_proxies:
 #      - 172.16.0.0/16
 #      - 172.17.0.0/16
-#    addons:
-#      codeserver:
-#        enabled: true
-#        route:
-#          enabled: true
-#          gateway: envoy-internal
-#          gatewayNamespace: envoy-gateway
-#          hostnames: 
-#            - cs-hass.${DOMAIN_0}
+    addons:
+      codeserver:
+        enabled: true
+        route:
+          enabled: true
+          gateway: envoy-internal
+          gatewayNamespace: envoy-gateway
+          hostnames: 
+            - cs-hass.${DOMAIN_0}
     persistence:
       config:
         volsync:
