@@ -30,18 +30,18 @@ spec:
   uninstall:
     keepHistory: false
   values:
-    service:
-      main:
-        enabled: true
-        type: ClusterIP
-        primary: true
+#    service:
+#      main:
+#        enabled: true
+#        type: ClusterIP
+#        primary: true
         #type: LoadBalancer
         #loadBalancerIP: ${DASHBOARD_IP}
-        ports:
-          main:
-            primary: true
-            enabled: true
-            port: 9280
+#        ports:
+#          main:
+#            primary: true
+#            enabled: true
+#            port: 9280
     httpRoute:
       enabled: true
       parentRefs:
