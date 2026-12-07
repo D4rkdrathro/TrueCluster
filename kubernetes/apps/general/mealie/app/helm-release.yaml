@@ -84,6 +84,7 @@ spec:
             enabled: true
             group: "Home"
             widget:
+              version: 2
               custom:
                 key: "${HP_API_MEALIE}"
     persistence:
