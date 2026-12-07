@@ -14,7 +14,7 @@ installer:
   # These comments are documentation only. To change the image, register the
   # updated customization with Image Factory and replace the schematic ID below.
   # Existing nodes require an image upgrade; genconfig/apply alone is not enough.
-  image: factory.talos.dev/metal-installer/063c7084a8d4fe3d5b1239a0b71f1d84e437f80070bcc32b116fbe082f272994:${TALOS_VERSION}
+  image: factory.talos.dev/metal-installer-secureboot/3b8e03a97ed3fcc507857433224e05aeb5e26174aff9ae47459189fd1125654f:${TALOS_VERSION}
 provisioning:
   diskSelector:
     # Exclude loop devices and installation media. Refine this to the intended
