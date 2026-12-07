@@ -47,5 +47,5 @@ spec:
         all: false
         flux: true
         certManager: true
-#    allowedHosts:
-#      - "rdash.${DOMAIN_0}"
+      additionalCrdGroups:
+      - talos.dev
