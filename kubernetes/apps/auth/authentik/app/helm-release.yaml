@@ -60,6 +60,15 @@ spec:
     ingress:
       main:
         required: false
+    server:
+      route:
+        main:
+          enabled: true
+          hostnames:
+            - ${AUTH_ADDRESS}
+          parentRefs:
+            - name: envoy-external
+              namespace: envoy-gateway
     route:
       main:
         enabled: true
