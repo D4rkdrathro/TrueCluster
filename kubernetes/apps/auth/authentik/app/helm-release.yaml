@@ -57,6 +57,9 @@ spec:
         useSSL: false
         timeout: 10
         from: "Authentik"
+    ingress:
+      main:
+        required: false
     route:
       main:
         enabled: true
