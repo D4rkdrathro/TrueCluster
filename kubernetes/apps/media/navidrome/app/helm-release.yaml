@@ -42,10 +42,9 @@ spec:
             group: "Media"
             widget:
               custom:
-                #user: "${HP_API_NAVI_USER}"
-                #token: "${HP_API_NAVI_TOKEN}"
-                #salt: "${HP_API_NAVI_SALT}"
-                apiKey: "${HP_API_NAVI_TOKEN}"
+                user: "${HP_API_NAVI_USER}"
+                token: "${HP_API_NAVI_TOKEN}"
+                salt: "${HP_API_NAVI_SALT}"
     persistence:
       music:
         enabled: true
