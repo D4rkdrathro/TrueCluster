@@ -82,7 +82,7 @@ spec:
             enabled: false
           src:
             #VolSync Source (Backup)
-            enabled: false
+            enabled: true
       config:
         volsync:
         - name: config
@@ -93,7 +93,7 @@ spec:
             enabled: false
           src:
             #VolSync Source (Backup)
-            enabled: false
+            enabled: true
       data:
         enabled: true
         type: nfs

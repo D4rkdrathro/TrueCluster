@@ -62,7 +62,7 @@ spec:
             enabled: false
           src:
             #VolSync Source (Backup)
-            enabled: false
+            enabled: true
 
     securityContext:
       container:
