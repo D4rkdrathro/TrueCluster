@@ -50,3 +50,6 @@ spec:
       additionalCrdGroups:
       - talos.dev
       - tuppr.home-operations.com
+      - deviceplugin.intel.com
+      - valkey.io
+      - nfd.k8s-sigs.io
