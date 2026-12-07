@@ -41,7 +41,7 @@ spec:
         loadBalancerIP: "${VALHEIM_IP}"
     route:
       main:
-        enabled: true
+        enabled: false
         gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames: 
