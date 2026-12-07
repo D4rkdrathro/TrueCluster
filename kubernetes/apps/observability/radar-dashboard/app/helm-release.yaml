@@ -49,3 +49,4 @@ spec:
         certManager: true
       additionalCrdGroups:
       - talos.dev
+      - tuppr.home-operations.com
