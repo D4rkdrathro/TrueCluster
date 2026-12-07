@@ -54,3 +54,4 @@ spec:
       - valkey.io
       - nfd.k8s-sigs.io
       - volsync.backube
+      - rbac.authorization.k8s.io
