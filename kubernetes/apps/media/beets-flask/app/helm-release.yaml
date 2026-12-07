@@ -55,12 +55,10 @@ spec:
     service:
       main:
         enabled: true
-        loadBalancerIP: ""
         ports:
           main:
             port: 5001
             targetPort: 5001
-        type: LoadBalancer
 
     securityContext:
       container:
