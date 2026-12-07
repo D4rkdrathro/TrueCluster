@@ -42,7 +42,7 @@ spec:
             primary: true
             enabled: true
             port: 9280
-    httproute:
+    httpRoute:
       enabled: true
       parentRefs:
         - name: envoy-internal
