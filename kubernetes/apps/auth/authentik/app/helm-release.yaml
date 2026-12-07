@@ -57,15 +57,6 @@ spec:
         useSSL: false
         timeout: 10
         from: "Authentik"
-    server:
-      route:
-        main:
-          enabled: true
-          hostnames:
-            - ${AUTH_ADDRESS}
-          parentRefs:
-            - name: envoy-external
-              namespace: envoy-gateway
     route:
       main:
         enabled: true
@@ -73,6 +64,10 @@ spec:
         gatewayNamespace: envoy-gateway
         hostnames: 
           - ${AUTH_ADDRESS}
+        rules:
+          - backendRefs:
+              - targetSelector:
+                  http: http
     persistence:
       media:
         volsync:
