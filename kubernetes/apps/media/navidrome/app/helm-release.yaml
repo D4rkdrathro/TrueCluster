@@ -43,8 +43,9 @@ spec:
             widget:
               custom:
                 #user: "${HP_API_NAVI_USER}"
-                token: "${HP_API_NAVI_TOKEN}"
+                #token: "${HP_API_NAVI_TOKEN}"
                 #salt: "${HP_API_NAVI_SALT}"
+                apiKey: "${HP_API_NAVI_TOKEN}"
     persistence:
       music:
         enabled: true
