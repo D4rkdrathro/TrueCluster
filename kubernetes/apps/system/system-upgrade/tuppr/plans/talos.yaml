@@ -13,3 +13,10 @@ spec:
     force: false
     rebootMode: default
     placement: soft
+
+  
+  maintenance:
+    windows:
+      - start: "0 11 * * 7"
+        duration: "4h"
+        timezone: "UTC"

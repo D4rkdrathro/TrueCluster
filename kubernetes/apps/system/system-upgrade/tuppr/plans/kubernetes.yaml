@@ -7,3 +7,10 @@ spec:
   kubernetes:
     # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
     version: v1.37.3
+
+
+  maintenance:
+    windows:
+      - start: "0 11 * * 7"
+        duration: "4h"
+        timezone: "UTC"
