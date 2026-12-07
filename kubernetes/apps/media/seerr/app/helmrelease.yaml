@@ -45,7 +45,7 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-internal
+        gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames: 
           - mediareq.${DOMAIN_0}
@@ -81,7 +81,7 @@ spec:
         mode: operator
         operator:
 #          pgVersion: 16
-          mode: standalone # Set to 'recovery' when recovery from S3, also change the revisions
+          mode: recovery # Set to 'recovery' when recovery from S3, also change the revisions
           recovery:
             method: object_store
             credentials: s3
