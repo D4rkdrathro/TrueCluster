@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/gaming/valheim/app
+  path: kubernetes/apps/gaming/valheim/app
   prune: true
   sourceRef:
     kind: GitRepository

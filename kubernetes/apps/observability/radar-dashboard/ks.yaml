@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/apps/radar-dashboard/app
+  path: kubernetes/apps/observability/radar-dashboard/app
   prune: true
   sourceRef:
     kind: GitRepository

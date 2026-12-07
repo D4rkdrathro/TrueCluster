@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/apps/home-assistant/app
+  path: kubernetes/apps/general/home-assistant/app
   prune: true
   sourceRef:
     kind: GitRepository

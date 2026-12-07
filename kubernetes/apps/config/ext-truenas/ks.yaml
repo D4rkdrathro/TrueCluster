@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/config/ext-truenas/app
+  path: kubernetes/apps/config/ext-truenas/app
   prune: true
   sourceRef:
     kind: GitRepository

@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/media/beets-flask/app
+  path: kubernetes/apps/media/beets-flask/app
   prune: true
   sourceRef:
     kind: GitRepository

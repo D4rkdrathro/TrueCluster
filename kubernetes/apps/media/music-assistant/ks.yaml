@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/media/music-assistant/app
+  path: kubernetes/apps/media/music-assistant/app
   prune: true
   sourceRef:
     kind: GitRepository

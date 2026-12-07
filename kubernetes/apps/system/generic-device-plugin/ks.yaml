@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/system/generic-device-plugin/app
+  path: kubernetes/apps/system/generic-device-plugin/app
   prune: true
   sourceRef:
     kind: GitRepository

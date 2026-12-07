@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/system/intel-device-plugin-gpu/app
+  path: kubernetes/apps/system/intel-device-plugin-gpu/app
   prune: true
   sourceRef:
     kind: GitRepository
