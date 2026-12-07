@@ -52,6 +52,10 @@ spec:
         gatewayNamespace: envoy-gateway
         hostnames:
           - heimheim.${DOMAIN_0}
+        rules:
+          - backendRefs:
+              - targetSelector:
+                  supervisor: supervisor
     persistence:
       data:
         enabled: true
