@@ -81,10 +81,10 @@ spec:
           credentials: s3
           dest:
             #VolSync Destination (Restore)
-            enabled: true
+            enabled: false
           src:
             #VolSync Source (Backup)
-            enabled: false
+            enabled: true
     dependencies:
       postgresql:
         enabled: true
