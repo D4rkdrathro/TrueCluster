@@ -51,6 +51,8 @@ spec:
           type: KubernetesService
           kubernetesService:
             name: ext-truenas-external-service
-            port: 443          
+            port: 444
+          appProtocols:
+            - gateway.envoyproxy.io/wss          
           tls:
             insecureSkipVerify: true
