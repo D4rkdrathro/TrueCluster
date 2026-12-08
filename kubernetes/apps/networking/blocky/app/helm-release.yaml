@@ -49,7 +49,8 @@ spec:
 
     conditional:
       mapping:
-        valheim.${DOMAIN_0}: 1.1.1.1
+        - domain: valheim.${DOMAIN_0}
+          dnsserver: 1.1.1.1
     # CANNOT be defined in above yaml section
     queryLog:
       # optional one of: mysql, postgresql, csv, csv-client. If empty, log to console only
