@@ -85,7 +85,7 @@ spec:
               env:
                 SERVER_NAME: Drathros Kingdom
                 WORLD_NAME: HeimHeimlich
-                SERVER_PUBLIC: false
+                SERVER_PUBLIC: true
                 UPDATE_INTERVAL: 10800
                 BACKUPS: true
                 BACKUPS_INTERVAL: 43200
