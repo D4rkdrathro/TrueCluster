@@ -3,5 +3,8 @@
   "extends": [
     "config:recommended",
     "github>trueforge-org/renovate-config"
+  ],
+  "packageRules": [
+  { "matchPackageNames": ["siderolabs/talos"], "matchUpdateTypes": ["patch", "minor"], "automerge": false }
   ]
 }
