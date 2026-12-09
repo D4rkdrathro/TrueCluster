@@ -11,5 +11,8 @@
     "terminal.integrated.defaultProfile.linux": "fish",
     "editor.tabSize": 2,
     "editor.detectIndentation": false,
-    "search.useIgnoreFiles": false
+    "search.useIgnoreFiles": false,
+    "json.schemaDownload.trustedDomains": {
+    "https://docs.renovatebot.com": true
+    }
 }
