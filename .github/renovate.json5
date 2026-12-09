@@ -5,6 +5,15 @@
     "github>trueforge-org/renovate-config"
   ],
   "packageRules": [
-  { "matchPackageNames": ["siderolabs/talos"], "matchUpdateTypes": ["patch", "minor"], "automerge": false }
+    { 
+      "matchPackageNames": ["siderolabs/talos"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "automerge": false 
+    },
+    {
+      "matchPackageNames": ["!siderolabs/talos", "!ghcr.io/siderolabs/kubelet"],
+      "matchUpdateTypes": ["patch", "minor", "digest", "pin", "pinDigest"],
+      "addLabels": ["automerge"]
+    }
   ]
 }
