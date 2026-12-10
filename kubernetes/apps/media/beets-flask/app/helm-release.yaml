@@ -73,8 +73,17 @@ spec:
               fixedEnv:
                 PUID: 568
 #                GUID: 568
-          nodeSelector:
-            kubernetes.io/hostname: k8s-worker-1
+#          nodeSelector:
+#            kubernetes.io/hostname: k8s-worker-1
+    podOptions:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: node-role.kubernetes.io/control-plane
+                operator: DoesNotExist
     persistence:
       config:
         enabled: true
