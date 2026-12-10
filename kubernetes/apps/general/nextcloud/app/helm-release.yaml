@@ -31,7 +31,7 @@ spec:
   values:
 
     global:
-      stopAll: true
+      stopAll: false
     TZ: America/Los_Angeles
 
     credentials:
@@ -151,6 +151,10 @@ spec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
       imaginary:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      valkey:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
