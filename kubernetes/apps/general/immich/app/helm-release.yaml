@@ -28,7 +28,7 @@ spec:
         gateway: envoy-internal
         gatewayNamespace: envoy-gateway
         hostnames:
-          - photo.${DOMAIN_0}
+          - photos.${DOMAIN_0}
 
     persistence:
       library:
