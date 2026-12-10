@@ -21,6 +21,14 @@ spec:
 
     global:
       stopAll: false
+    credentials:
+      backblaze:
+        type: s3
+        url: "${S3_ENDPOINT_URL}"
+        bucket: "${S3_BUCKET}-immich"
+        accessKey: "${S3_ACCESS_KEY}"
+        secretKey: "${S3_SECRET_KEY}"
+        encrKey: "${S3_ENCRYPTION_KEY}"
 
     route:
       main:
@@ -58,19 +66,21 @@ spec:
 
     dependencies:
       postgresql:
+        enabled: true
+        mode: operator
         operator:
+#          pgVersion: 16
+          mode: recovery # Set to 'recovery' when recovery from S3, also change the revisions
+          recovery:
+            method: object_store
+            credentials: backblaze
+          backups:
+            enabled: true
+            credentials: backblaze
           cluster:
-            instances: 2
 #            singleNode: true
-#          mode: recovery
-#          backups:
-#            enabled: true
-#            credentials: rustfs
-#            retentionPolicy: "14d"
-#          recovery:
-#            credentials: rustfs
-#          monitoring:
-#            enablePodMonitor: true
+            instances: 2
+
     resources:
       limits:
         nvidia.com/gpu: 1
