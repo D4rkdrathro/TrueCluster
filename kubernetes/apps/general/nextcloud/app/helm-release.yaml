@@ -136,10 +136,10 @@ spec:
 #          credentials: backblaze
     resources:
       requests:
-        cpu: 4000m
+        cpu: 2000m
         memory: 2Gi
-#      limits:
-#        cpu: 4000m
+      limits:
+        cpu: 4000m
 #        memory: 8Gi
     workload:
       main:
