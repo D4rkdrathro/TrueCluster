@@ -120,3 +120,5 @@ spec:
       main:
         podSpec:
           runtimeClassName: "nvidia"
+          nodeSelector:
+            nvidia.com/gpu.count: "1"

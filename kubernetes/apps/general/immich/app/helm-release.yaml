@@ -79,4 +79,4 @@ spec:
         podSpec:
           runtimeClassName: "nvidia"
           nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
+            nvidia.com/gpu.count: "1"
