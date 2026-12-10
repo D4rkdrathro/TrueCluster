@@ -49,6 +49,8 @@ spec:
             main:
               env:
                 PROWLARR__AUTH__METHOD: external
+          nodeSelector:
+            kubernetes.io/hostname: k8s-worker-1
     route:
       main:
         enabled: true
