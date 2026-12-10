@@ -2,4 +2,4 @@
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 labels:
-  clusterworker: "true"
+  clusterworker: ""
