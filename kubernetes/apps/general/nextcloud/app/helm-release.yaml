@@ -154,7 +154,3 @@ spec:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
-      valkey:
-        podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
