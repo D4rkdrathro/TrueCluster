@@ -60,8 +60,8 @@ spec:
       postgresql:
         operator:
           cluster:
-            instances: 1
-            singleNode: true
+            instances: 2
+#            singleNode: true
 #          mode: recovery
 #          backups:
 #            enabled: true
