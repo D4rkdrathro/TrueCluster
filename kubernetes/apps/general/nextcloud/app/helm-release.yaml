@@ -146,3 +146,11 @@ spec:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
+      collabora:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      imaginary:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
