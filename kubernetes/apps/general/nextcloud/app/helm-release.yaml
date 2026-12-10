@@ -134,7 +134,10 @@ spec:
 #          credentials: backblaze
 #        recovery:
 #          credentials: backblaze
-#    resources:
+    resources:
+      requests:
+        cpu: 4000m
+        memory: 2Gi
 #      limits:
 #        cpu: 4000m
 #        memory: 8Gi
