@@ -49,7 +49,11 @@ spec:
           - mountPath: /home/headlamp/.config/Headlamp/kubeconfigs
             name: kubeconfig
             readOnly: false
-  
+    workload:
+      main:
+        podSpec:
+          nodeSelector:
+            clusterworker: "true"
     volumes:
       - name: kubeconfig
         emptyDir: {}
