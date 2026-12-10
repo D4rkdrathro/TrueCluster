@@ -1,0 +1,22 @@
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  # Image Factory customization included in the schematic ID below:
+  #customization:
+  #  systemExtensions:
+  #    officialExtensions:
+  #    - siderolabs/iscsi-tools
+  #    - siderolabs/qemu-guest-agent
+  #    - siderolabs/util-linux-tools
+  #    - siderolabs/nonfree-kmod-nvidia-lts
+  #    - siderolabs/nvidia-container-toolkit-lts
+  # These comments are documentation only. To change the image, register the
+  # updated customization with Image Factory and replace the schematic ID below.
+  # Existing nodes require an image upgrade; genconfig/apply alone is not enough.
+  image: factory.talos.dev/metal-installer-secureboot/8d37fcc01bb9173406853e7fd97ad9eda40732043f88e09dafe55e53fcf4b510:${TALOS_VERSION}
+provisioning:
+  diskSelector:
+    # Exclude loop devices and installation media. Refine this to the intended
+    # disk's serial or dev_path when more than one writable disk matches.
+    match: disk.size <= 2000u * GB && disk.transport != "" && !disk.readonly && !disk.cdrom && !disk.dev_path.startsWith("/dev/loop")
+

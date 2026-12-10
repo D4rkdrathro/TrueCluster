@@ -23,9 +23,9 @@ nodes:
   #   role: control-plane
   #   address: ${CONTROL2IP}
   #
-  # - name: worker-1
-  #   role: worker
-  #   address: ${WORKER1IP}
+  - name: worker-1
+    role: worker
+    address: ${WORKER1IP}
 
 # CRDs are applied before Cilium and the kubelet CSR approver.
 # Steps run once both charts and all nodes are ready, namespaces exist and health checks pass.
