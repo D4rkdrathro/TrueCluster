@@ -52,7 +52,7 @@ spec:
               env:
                 SONARR__AUTH__METHOD: external
           nodeSelector:
-            kubernetes.io/hostname: k8s-worker-1
+            clusterworker: "true"
       exportarr:
         enabled: false
     route:
