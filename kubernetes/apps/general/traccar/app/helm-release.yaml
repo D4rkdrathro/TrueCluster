@@ -99,7 +99,7 @@ spec:
             enabled: true
             credentials: s3
           cluster:
-            singleNode: true
+#            singleNode: true
             instances: 1    
     
 #    cnpg:

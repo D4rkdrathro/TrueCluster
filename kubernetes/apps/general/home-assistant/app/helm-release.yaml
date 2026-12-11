@@ -86,7 +86,7 @@ spec:
             enabled: true
             credentials: backblaze
           cluster:
-            singleNode: true
+#            singleNode: true
             instances: 1
 
 #    cnpg:
