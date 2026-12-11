@@ -30,7 +30,7 @@ spec:
     keepHistory: false
   values:
     global:
-      stopAll: true
+      stopAll: false
     TZ: America/Los_Angeles
     image:
       repository: ghcr.io/pspitzner/beets-flask
@@ -75,7 +75,13 @@ spec:
 #                GUID: 568
           nodeSelector:
             clusterworker: "true"
-
+    resources:
+      limits:
+        cpu: 2000m
+        memory: 2Gi
+      requests:
+        cpu: 500m
+        memory: 600Mi
     persistence:
       config:
         enabled: true
