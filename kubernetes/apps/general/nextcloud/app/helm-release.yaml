@@ -139,16 +139,29 @@ spec:
         memory: 1Gi
       limits:
         cpu: 4000m
-#    workload:
-#      main:
-#        podSpec:
-#          nodeSelector:
-#            kubernetes.io/hostname: "k8s-control-1"
-#      collabora:
-#        podSpec:
-#          nodeSelector:
-#            kubernetes.io/hostname: "k8s-control-1"
-#      imaginary:
-#        podSpec:
-#          nodeSelector:
-#            kubernetes.io/hostname: "k8s-control-1"
+        
+    workload:
+      main:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      collabora:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      imaginary:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      nginx:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      notify:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
+      clamav:
+        podSpec:
+          nodeSelector:
+            kubernetes.io/hostname: "k8s-control-1"
