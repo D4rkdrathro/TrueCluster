@@ -76,7 +76,8 @@ spec:
         cpu: 2000m
         memory: 6Gi
       requests:
-        memory: 4Gi
+        cpu: 1000m
+        memory: 2Gi
     workload:
       main:
         podSpec:

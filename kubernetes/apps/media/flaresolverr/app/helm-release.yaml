@@ -28,3 +28,9 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  values:
+    resources:
+      requests:
+        memory: 500Mi
+      limits:
+        memory: 1Gi

@@ -91,10 +91,13 @@ spec:
 #      hostNetwork: true
     securityContext:
       container:
-        privileged: true
+        privileged: true        
     resources:
+      requests:
+        memory: 800Mi
       limits:
         nvidia.com/gpu: 1
+        memory: 2Gi
     workload:
       main:
         podSpec:
