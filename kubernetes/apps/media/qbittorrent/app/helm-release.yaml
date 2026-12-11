@@ -88,9 +88,9 @@ spec:
         podSpec:
           nodeSelector:
             clusterworker: "true"
-    gluetunImage:
-      repository: oci.trueforge.org/tccr/gluetun
-      tag: "v3.40.0@sha256:a8189e29155e0f8142be1500ae068a92b189b1b25abbba036321e74d6389bf2b"
+#    gluetunImage:
+#      repository: oci.trueforge.org/tccr/gluetun
+#      tag: "v3.40.0@sha256:a8189e29155e0f8142be1500ae068a92b189b1b25abbba036321e74d6389bf2b"
     addons:
       gluetun:
         enabled: true
@@ -100,7 +100,7 @@ spec:
               truecharts.org/tun: 1
           env:
             FIREWALL_OUTBOUND_SUBNETS: "${LOCAL_IP_EXCLUSIONS}"
-            FIREWALL: "on"
+            FIREWALL_ENABLED_DISABLING_IT_SHOOTS_YOU_IN_YOUR_FOOT: "on"
             OPENVPN_PASSWORD: "${OPENVPN_PASSWORD}"
             OPENVPN_USER: "${OPENVPN_USER}"
 #            SERVER_HOSTNAMES: "${OPENVPN_HOSTNAME}"
