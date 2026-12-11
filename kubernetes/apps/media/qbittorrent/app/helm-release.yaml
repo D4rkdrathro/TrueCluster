@@ -109,6 +109,7 @@ spec:
             WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}"
 #            WIREGUARD_ENDPOINT_PORT: "${WIREGUARD_PORT}"
 #            VPN_ENDPOINT_IP: "${WIREGUARD_ENDPOINT}"
-            SERVER_REGIONS: "United States"
+            SERVER_REGIONS: "The Americas"
+            SERVER_COUNTRIES: "United States"
             VPN_SERVICE_PROVIDER: "${OPENVPN_PROVIDER}"
             VPN_TYPE: "wireguard"
