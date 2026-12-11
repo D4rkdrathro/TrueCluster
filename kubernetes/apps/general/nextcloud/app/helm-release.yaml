@@ -139,7 +139,7 @@ spec:
         memory: 1Gi
       limits:
         cpu: 4000m
-        
+
     workload:
       main:
         podSpec:
@@ -153,15 +153,35 @@ spec:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
+          containers:
+            imaginary:
+              resources:
+                requests:
+                  memory: 500Mi
       nginx:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
+          containers:
+            nginx:
+              resources:
+                requests:
+                  memory: 500Mi
       notify:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
+          containers:
+            notify:
+              resources:
+                requests:
+                  memory: 500Mi
       clamav:
         podSpec:
           nodeSelector:
             kubernetes.io/hostname: "k8s-control-1"
+          containers:
+            clamav:
+              resources:
+                requests:
+                  memory: 500Mi
