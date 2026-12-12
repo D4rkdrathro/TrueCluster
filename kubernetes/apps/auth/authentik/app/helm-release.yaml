@@ -157,28 +157,8 @@ spec:
             credentials: backblaze
           cluster:
 #            singleNode: true
-            instances: 1    
-    
-#    cnpg:
-#      main:
-#        cluster:
-#          singleNode: true
-#          instances: 1
-#        #mode: recovery # Set to 'recovery' when recovery from S3, also change the revisions 
-#        backups:
-#          enabled: true
-#          credentials: backblaze
-#          retentionPolicy: "14d"
-#          revision: "1"
-#        recovery:
-#          credentials: backblaze
-#          revision: "1"
+            instances: 2    
 
     securityContext:
       container:
         privileged: true
-    workload:
-      main:
-        podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
