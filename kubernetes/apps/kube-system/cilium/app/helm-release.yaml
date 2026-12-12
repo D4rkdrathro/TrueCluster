@@ -63,5 +63,5 @@ spec:
     operator:
       rollOutPods: true
       # Set to 2 for high availability on multi-node clusters.
-      replicas: 1
+      replicas: 2
     rollOutCiliumPods: true
