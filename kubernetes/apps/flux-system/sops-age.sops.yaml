@@ -4,22 +4,22 @@ metadata:
   name: sops-age
   namespace: flux-system
 stringData:
-  age.agekey: ENC[AES256_GCM,data:Lf1y4mYe+E7j89lQTDXivuvJSICGjusI2OHIY9TMvjHcoQ2fDGhxB/r4kqOsPeoHXFAh6pa1OdPVFfg1tGvXnCMIZvau91wupWo=,iv:heQJgrwaOwi105t2md26HPmD5oBASQseMotLAep2rF8=,tag:1Ol5fJ0REOqw3OgtQPZ+Qg==,type:str]
+  age.agekey: ENC[AES256_GCM,data:Xxjz8yKBbOaXd20t11w5FnD9LQ/lDcfjGFwpFlJRizocPQeUyf2GFdhNeQNW8LXRFhCfnxlD1yocNDuWnhtlq2XzIvVHzTfyiZM=,iv:MeGsYyzhbEB5JsOUwAIc2aYnuC7Z7bI2wFPJxRm3CNc=,tag:P9ZyxcC1nHZX5D5E7X+Wqw==,type:str]
 type: Opaque
 sops:
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB2ME1JeERQYndpWVlwSlhB
-        WExScDNJUm5uNGcrKzhta243UFErQ0hsdFN3CkwwK2JJVndaRGJ5NW5VWEdwTEFj
-        TEQwMGp6dHMxaWJFa1dNN3phUjNPMHMKLS0tIFpwYUZQb3BSVDZXR3E5M3IwR1Ny
-        M243d0VtYW1lT1NsM1R6U1cvRldnTFUK2WwwtnqGld+FMbYqZ9iLkb0wiamaLJv5
-        u/P2TGhCS/jx4JWs8Gv6X6AJnb2UxEXSvalwS5egpgmUVIxAWfvLsw==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5RWZUSGNjdWlrZ2FBRXZM
+        eUpaaWtSTnB2WlF4aG42Ni9sbTVQeGp0cnhVCkp2aW43QlR1U3ZUajRsVXFmOHdH
+        d2pSaDZHOVRYN2xPVDhnM2tTQ0pqSkEKLS0tIE9lTHVvTy9haDIzUVlEWkpzZDBa
+        Smxwd1FHUG9DL3lRQ080c05TYXdXQU0KLUEHFfhcI3iAPe2FZvdjhwX0n05E2xEt
+        YRPTwtHy8u88wqsEPCRXlnSAgE7bRXnZWyz8v9q8XrfAFJeRRT8fVg==
         -----END AGE ENCRYPTED FILE-----
       recipient: age1kyuw80hxtzf6v9szfzkn0pwyhtdushp0t4lr2hel06prfkxtcu0s4rac88
   encrypted_regex: ^(data|stringData)$
-  lastmodified: "2026-12-11T20:37:46Z"
-  mac: ENC[AES256_GCM,data:fzDSin8gHgA3oKqK8V6R1nKN+ql5BhvyH5pIVyJMQA5huYUgGRuSTcxzxDMAJtA/Jt4ira3MeLoycLpNk97GGng9ejU3WPFniMKu7nLdtmL7ikU6EASIFYR3i7OP+MgElyoNZr2mdZKjiSgTXeBlN7JTChCXpta05GtkG4sizzc=,iv:rG3tiE9W/F5jk/xjSEiAsVMGjdwnu77DvvZJsjIhg98=,tag:oZcZ+NmXLCiQ1tRFil1ZxQ==,type:str]
+  lastmodified: "2026-12-12T06:29:20Z"
+  mac: ENC[AES256_GCM,data:8P7fFQesfV/jhW7DMMbG3XkLLMkuEC2c9sOKnac7F5PMCO8yBqKtPrdDFsPiOYeKx8nkO1lpCT8+CujUBXL1Q28f6Kku9IlOb7umDmyYIxEksowrYDM8ybY3aJfTfTpQ8xqu/BdDWlU6RQlLHG0LgiA/8ZE++oOgg0NjrJu0GRs=,iv:o5xOgfZOIg1YCej7PzuLTiyv1GviSwQfLB41JMysOYc=,tag:Q5A4nmbO5GM1waWJTMI3Cg==,type:str]
   mac_only_encrypted: true
   shamir_threshold: 3
   version: 3.13.3
