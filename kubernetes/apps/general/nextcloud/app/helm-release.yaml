@@ -148,8 +148,8 @@ spec:
                   memory: 500Mi
       nginx:
         podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
+#          nodeSelector:
+#            kubernetes.io/hostname: "k8s-control-1"
           containers:
             nginx:
               resources:
@@ -157,8 +157,8 @@ spec:
                   memory: 500Mi
       notify:
         podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
+#          nodeSelector:
+#            kubernetes.io/hostname: "k8s-control-1"
           containers:
             notify:
               resources:
@@ -166,8 +166,8 @@ spec:
                   memory: 500Mi
       clamav:
         podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
+#          nodeSelector:
+#            kubernetes.io/hostname: "k8s-control-1"
           containers:
             clamav:
               resources:
