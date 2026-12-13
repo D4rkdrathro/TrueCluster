@@ -42,7 +42,7 @@ spec:
       snapshotterReplicaCount: "3"
     longhornUI:
       # Increase to 2 for a multi-node cluster
-      replicas: "2"
+      replicas: "3"
     longhornGlobalManager:
       # Increase to 3 for a multi-node cluster
       replicas: "3"
