@@ -79,7 +79,7 @@ spec:
             credentials: backblaze
           cluster:
 #            singleNode: true
-            instances: 2
+            instances: 1
 
     resources:
       limits:

@@ -100,4 +100,4 @@ spec:
             credentials: s3
           cluster:
 #            singleNode: true
-            instances: 2
+            instances: 1
