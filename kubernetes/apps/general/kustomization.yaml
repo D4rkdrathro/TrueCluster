@@ -14,3 +14,4 @@ resources:
 #- ext-pikaraoke/ks.yaml
 - librespeed/ks.yaml
 - immich/ks.yaml
+- futo-notes/ks.yaml
