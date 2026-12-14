@@ -61,7 +61,7 @@ spec:
         readOnlyRootFilesystem: false
         runAsGroup: 0
         runAsUser: 0
-        
+
     workload:
       main:
         strategy: Recreate
@@ -74,10 +74,10 @@ spec:
     resources:
       requests:
         cpu: 50m
-        memory: 128Mi
+        memory: 50Mi
       limits:
-        cpu: 1000m
-        memory: 512Mi
+        cpu: 500m
+        memory: 256Mi
 
     persistence:
       data:
