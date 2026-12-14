@@ -49,7 +49,7 @@ spec:
         enabled: true
         route:
           enabled: true
-          gateway: envoy-internal
+          gateway: envoy-external
           gatewayNamespace: envoy-gateway
           hostnames: 
             - cs-hass.${DOMAIN_0}
