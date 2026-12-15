@@ -35,7 +35,7 @@ spec:
     route:
       main:
         enabled: true
-        gateway: envoy-internal
+        gateway: envoy-external
         gatewayNamespace: envoy-gateway
         hostnames: 
           - homeauto.${DOMAIN_0}
@@ -49,7 +49,7 @@ spec:
         enabled: true
         route:
           enabled: true
-          gateway: envoy-external
+          gateway: envoy-internal
           gatewayNamespace: envoy-gateway
           hostnames: 
             - cs-hass.${DOMAIN_0}
