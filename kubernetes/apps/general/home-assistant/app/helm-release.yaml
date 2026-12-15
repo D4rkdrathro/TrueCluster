@@ -87,7 +87,7 @@ spec:
             credentials: backblaze
           cluster:
 #            singleNode: true
-            instances: 1
+            instances: 2
 
     podOptions:
       hostNetwork: true
