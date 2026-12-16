@@ -103,6 +103,12 @@ spec:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
     events:
       image:
         tag: "v0.16.6"
@@ -127,12 +133,42 @@ spec:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
-    gifbox: {resources: *small}
-    pushd: {resources: *small}
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+    gifbox:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+    pushd:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
     crond:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
     voice:
       image:
         tag: "v0.16.6"
