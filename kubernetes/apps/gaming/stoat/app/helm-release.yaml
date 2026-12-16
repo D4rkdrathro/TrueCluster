@@ -54,7 +54,7 @@ spec:
       config:
         api:
           registration:
-            invite_only: true
+            invite_only: false
         files:
           s3:
             region: "${S3_REGION}"             # your B2 region
