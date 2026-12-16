@@ -57,7 +57,7 @@ spec:
             invite_only: true
         files:
           s3:
-            region: us-west-004             # your B2 region
+            region: "${S3_REGION}"             # your B2 region
             default_bucket: "${S3_BUCKET}-stoat"
             access_key_id: "${S3_ACCESS_KEY}"
             secret_access_key: "${S3_SECRET_KEY}"
