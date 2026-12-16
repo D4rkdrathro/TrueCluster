@@ -81,6 +81,9 @@ spec:
         size: 2Gi
 
     livekit:
+      image:
+        tag: "v1.9.14"
+        pullPolicy: IfNotPresent
       service:
         type: LoadBalancer
         annotations:
