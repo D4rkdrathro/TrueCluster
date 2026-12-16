@@ -102,8 +102,16 @@ spec:
         pullPolicy: IfNotPresent
     events: {resources: *small}
     autumn: {resources: *small}
-    january: {resources: *small}
+    january:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources: {*small}
     gifbox: {resources: *small}
     pushd: {resources: *small}
-    crond: {resources: *small}
+    crond:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources: {*small}
     voice: {resources: *small}
