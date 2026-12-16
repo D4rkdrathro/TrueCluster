@@ -1,0 +1,105 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: stoat
+  namespace: stoat
+spec:
+  interval: 15m
+  timeout: 15m
+  chart:
+    spec:
+      chart: stoat
+      version: 0.0.3
+      sourceRef:
+        kind: HelmRepository
+        name: stoat
+        namespace: flux-system
+  maxHistory: 3
+  install:
+    createNamespace: true
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+      strategy: rollback
+  uninstall:
+    keepHistory: false
+  values:
+    global:
+      namespace: stoat         # must equal the HelmRelease namespace
+      domain: stoat.${DOMAIN_0}
+      route:
+        enabled: true
+        parentRefs:
+          - name: envoy-external
+            namespace: envoy-gateway
+      secret:
+        vapid_key: "${STOAT_VAPID_KEY}"
+        vapid_public_key: "${STOAT_VAPID_PUBLIC_KEY}"
+        encryption_key: "${STOAT_ENCRYPTION_KEY}"
+        livekit_key: "${STOAT_LIVEKIT_KEY}"
+        livekit_secret: "${STOAT_LIVEKIT_SECRET}"
+      subcharts:
+        garage:
+          enabled: false        # use your Backblaze bucket instead (see notes)
+          connection_url: "${S3_ENDPOINT_URL}"   # must include https://
+        rabbitmq:
+          username: rabbituser
+          password: "${STOAT_RABBITMQ_PASSWORD}"
+
+    stoat:
+      config:
+        api:
+          registration:
+            invite_only: true
+        files:
+          s3:
+            region: us-west-004             # your B2 region
+            default_bucket: "${S3_BUCKET}-stoat"
+            access_key_id: "${S3_ACCESS_KEY}"
+            secret_access_key: "${S3_SECRET_KEY}"
+            path_style_buckets: true
+
+    mongodb:
+      persistence:
+        enabled: true
+        size: 4Gi
+    redis:
+      master:
+        persistence:
+          enabled: true
+          size: 1Gi
+    rabbitmq:
+      auth:
+        username: rabbituser
+        password: "${STOAT_RABBITMQ_PASSWORD}"
+      persistence:
+        enabled: true
+        size: 2Gi
+
+    livekit:
+      service:
+        type: LoadBalancer
+        annotations:
+          metallb.io/loadBalancerIPs: ${STOAT_LIVEKIT_IP}
+      resources: &medium
+        requests: {cpu: 50m, memory: 128Mi}
+        limits: {memory: 512Mi}
+
+    web:
+      image:
+        pullPolicy: IfNotPresent
+      resources: &small
+        requests: {cpu: 10m, memory: 64Mi}
+        limits: {memory: 256Mi}
+    api: {resources: *small}
+    events: {resources: *small}
+    autumn: {resources: *small}
+    january: {resources: *small}
+    gifbox: {resources: *small}
+    pushd: {resources: *small}
+    crond: {resources: *small}
+    voice: {resources: *small}
