@@ -103,7 +103,16 @@ spec:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
-    events: {resources: *small}
+    events:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
     autumn:
       image:
         tag: "v0.16.6"
@@ -124,4 +133,13 @@ spec:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
-    voice: {resources: *small}
+    voice:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
