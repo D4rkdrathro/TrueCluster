@@ -104,7 +104,16 @@ spec:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
     events: {resources: *small}
-    autumn: {resources: *small}
+    autumn:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
     january:
       image:
         tag: "v0.16.6"
