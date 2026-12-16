@@ -9,11 +9,11 @@ spec:
   timeout: 15m
   chart:
     spec:
-      chart: stoat
-      version: 0.0.3
+      chart: ./
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
-        name: stoat
+        kind: GitRepository
+        name: stoat-chart
         namespace: flux-system
   maxHistory: 3
   install:

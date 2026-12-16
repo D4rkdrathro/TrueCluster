@@ -1,10 +1,11 @@
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
+kind: GitRepository
 metadata:
-  name: stoat
+  name: stoat-chart
   namespace: flux-system
 spec:
-  type: oci
-  interval: 2h
-  url: oci://ghcr.io/cclloyd/helm-stoat
+  interval: 1h
+  url: https://github.com/D4rkdrathro/helm-stoat
+  ref:
+    branch: main 
