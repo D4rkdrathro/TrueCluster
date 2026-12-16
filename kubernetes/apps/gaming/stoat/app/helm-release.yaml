@@ -91,12 +91,15 @@ spec:
 
     web:
       image:
-        tag: "4017c18"
+        tag: "3df2bef"
         pullPolicy: IfNotPresent
       resources: &small
         requests: {cpu: 10m, memory: 64Mi}
         limits: {memory: 256Mi}
-    api: {resources: *small}
+    api:
+      image:
+        tag: "v0.16.6"
+        pullPolicy: IfNotPresent
     events: {resources: *small}
     autumn: {resources: *small}
     january: {resources: *small}
