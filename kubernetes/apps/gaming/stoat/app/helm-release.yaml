@@ -106,12 +106,10 @@ spec:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
-      resources: {*small}
     gifbox: {resources: *small}
     pushd: {resources: *small}
     crond:
       image:
         tag: "v0.16.6"
         pullPolicy: IfNotPresent
-      resources: {*small}
     voice: {resources: *small}
