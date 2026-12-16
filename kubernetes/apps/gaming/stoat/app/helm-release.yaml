@@ -64,6 +64,8 @@ spec:
             path_style_buckets: true
 
     mongodb:
+      updateStrategy:
+        type: Recreate
       persistence:
         enabled: true
         size: 4Gi
