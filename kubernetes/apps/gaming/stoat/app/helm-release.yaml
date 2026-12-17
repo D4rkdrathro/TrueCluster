@@ -46,7 +46,7 @@ spec:
                 urlRewrite:
                   path:
                     type: ReplacePrefixMatch
-                    replaceprefixMatch: ""
+                    replaceprefixMatch: /
             backendRefs:
               - name: stoat-gifbox
                 port: 14706
