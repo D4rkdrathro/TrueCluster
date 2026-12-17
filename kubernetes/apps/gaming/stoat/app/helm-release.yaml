@@ -40,7 +40,7 @@ spec:
           - matches:
             - path:
                 type: PathPrefix
-                value: /gifbox
+                value: "/gifbox"
             filters:
               - type: URLRewrite
                 urlRewrite:
