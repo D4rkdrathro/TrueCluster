@@ -42,6 +42,7 @@ spec:
         encryption_key: "${STOAT_ENCRYPTION_KEY}"
         livekit_key: "${STOAT_LIVEKIT_KEY}"
         livekit_secret: "${STOAT_LIVEKIT_SECRET}"
+        tenor_key: ${STOAT_GIFBOX_KEY}
       subcharts:
         garage:
           enabled: false        # use your Backblaze bucket instead (see notes)
