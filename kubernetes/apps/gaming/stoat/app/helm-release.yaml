@@ -98,7 +98,7 @@ spec:
 
     web:
       image:
-        tag: "f080e84"
+        tag: "7e46da7"
         pullPolicy: IfNotPresent
       resources: &small
         requests: {cpu: 10m, memory: 64Mi}
