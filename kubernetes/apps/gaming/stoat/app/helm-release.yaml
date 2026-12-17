@@ -36,6 +36,20 @@ spec:
         parentRefs:
           - name: envoy-external
             namespace: envoy-gateway
+        rules:
+          - matches:
+            - path:
+                type: PathPrefix
+                value: /gifbox
+            filters:
+              - type: URLRewrite
+                urlRewrite:
+                  path:
+                    type: ReplacePrefixMatch
+                    replaceprefixMatch: ""
+            backendRefs:
+              - name: stoat-gifbox
+                port: 14706
       secret:
         vapid_key: "${STOAT_VAPID_KEY}"
         vapid_public_key: "${STOAT_VAPID_PUBLIC_KEY}"
