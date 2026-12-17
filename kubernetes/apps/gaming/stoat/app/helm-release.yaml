@@ -39,7 +39,7 @@ spec:
         rules:
           - matches:
             - path:
-                type: PathPrefix
+                #type: PathPrefix
                 value: "/gifbox"
             filters:
               - type: URLRewrite
