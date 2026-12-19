@@ -6,6 +6,6 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h
-  url: https://github.com/D4rkdrathro/helm-stoat
+  url: https://github.com/D4rkdrathro/Stoat-Chat-TrueChart
   ref:
     branch: main 

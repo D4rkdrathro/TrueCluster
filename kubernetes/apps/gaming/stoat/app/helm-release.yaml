@@ -28,156 +28,25 @@ spec:
   uninstall:
     keepHistory: false
   values:
-    global:
-      namespace: stoat         # must equal the HelmRelease namespace
-      domain: stoat.${DOMAIN_0}
-      route:
+    secret:
+      vapidPrivateKey: "${STOAT_VAPID_KEY}"
+      vapidPublicKey: "${STOAT_VAPID_PUBLIC_KEY}"
+      encryptionKey: "${STOAT_ENCRYPTION_KEY}"
+      livekitKey: "${STOAT_LIVEKIT_KEY}"
+      livekitSecret: "${STOAT_LIVEKIT_SECRET}"
+      tenorKey: ${STOAT_GIFBOX_KEY}
+      rabbitmqPassword: "${STOAT_RABBITMQ_PASSWORD}"
+
+    s3:
+      endpoint: "${S3_ENDPOINT_URL}"
+      region: "${S3_REGION}"             # your B2 region
+      bucket: "${S3_BUCKET}-stoat"
+      accessKey: "${S3_ACCESS_KEY}"
+      secretKey: "${S3_SECRET_KEY}"
+    route:
+      main:
         enabled: true
-        parentRefs:
-          - name: envoy-external
-            namespace: envoy-gateway
-
-      secret:
-        vapid_key: "${STOAT_VAPID_KEY}"
-        vapid_public_key: "${STOAT_VAPID_PUBLIC_KEY}"
-        encryption_key: "${STOAT_ENCRYPTION_KEY}"
-        livekit_key: "${STOAT_LIVEKIT_KEY}"
-        livekit_secret: "${STOAT_LIVEKIT_SECRET}"
-        tenor_key: ${STOAT_GIFBOX_KEY}
-      subcharts:
-        rabbitmq:
-          username: rabbituser
-          password: "${STOAT_RABBITMQ_PASSWORD}"
-
-    stoat:
-      config:
-        api:
-          registration:
-            invite_only: true
-        files:
-          s3:
-            endpoint: "${S3_ENDPOINT_URL}"
-            region: "${S3_REGION}"             # your B2 region
-            default_bucket: "${S3_BUCKET}-stoat"
-            access_key_id: "${S3_ACCESS_KEY}"
-            secret_access_key: "${S3_SECRET_KEY}"
-            path_style_buckets: true
-
-    mongodb:
-      updateStrategy:
-        type: Recreate
-      persistence:
-        enabled: true
-        size: 4Gi
-    redis:
-      master:
-        persistence:
-          enabled: true
-          size: 1Gi
-    rabbitmq:
-      auth:
-        username: rabbituser
-        password: "${STOAT_RABBITMQ_PASSWORD}"
-      persistence:
-        enabled: true
-        size: 2Gi
-
-    livekit:
-      image:
-        tag: "v1.9.14"
-        pullPolicy: IfNotPresent
-      service:
-        type: LoadBalancer
-        annotations:
-          metallb.io/loadBalancerIPs: ${STOAT_LIVEKIT_IP}
-      resources: &medium
-        requests: {cpu: 50m, memory: 128Mi}
-        limits: {memory: 512Mi}
-
-    web:
-      image:
-        tag: "7e46da7" #"3df2bef"
-        pullPolicy: IfNotPresent
-      resources: &small
-        requests: {cpu: 10m, memory: 64Mi}
-        limits: {memory: 256Mi}
-    api:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    events:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    autumn:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    january:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    gifbox:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    pushd:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    crond:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
-    voice:
-      image:
-        tag: "v0.16.6"
-        pullPolicy: IfNotPresent
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          memory: 256Mi
+        gateway: envoy-external
+        gatewayNamespace: envoy-gateway
+        hostnames: 
+          - stoat.${DOMAIN_0}
