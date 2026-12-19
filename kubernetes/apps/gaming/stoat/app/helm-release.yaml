@@ -2,8 +2,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: stoat
-  namespace: stoat
+  name: stoat-chat
+  namespace: stoat-chat
 spec:
   interval: 15m
   timeout: 15m
