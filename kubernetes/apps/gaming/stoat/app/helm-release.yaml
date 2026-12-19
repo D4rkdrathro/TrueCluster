@@ -29,25 +29,30 @@ spec:
     keepHistory: false
   values:
     stoat:
-      secret:
+      secrets:
         vapidPrivateKey: "${STOAT_VAPID_KEY}"
         vapidPublicKey: "${STOAT_VAPID_PUBLIC_KEY}"
         encryptionKey: "${STOAT_ENCRYPTION_KEY}"
         livekitKey: "${STOAT_LIVEKIT_KEY}"
         livekitSecret: "${STOAT_LIVEKIT_SECRET}"
-        tenorKey: ${STOAT_GIFBOX_KEY}
+        tenorKey: "${STOAT_GIFBOX_KEY}"
         rabbitmqPassword: "${STOAT_RABBITMQ_PASSWORD}"
-
+      registration:
+        inviteCodes:
+          - "${STOAT_INVITE_CODE_1}"
       s3:
         endpoint: "${S3_ENDPOINT_URL}"
-        region: "${S3_REGION}"             # your B2 region
+        region: "${S3_REGION}"
         bucket: "${S3_BUCKET}-stoat"
         accessKey: "${S3_ACCESS_KEY}"
         secretKey: "${S3_SECRET_KEY}"
+    service:
+      livekit:
+        loadBalancerIP: ${STOAT_LIVEKIT_IP}
     route:
       main:
         enabled: true
         gateway: envoy-external
         gatewayNamespace: envoy-gateway
-        hostnames: 
+        hostnames:
           - stoat.${DOMAIN_0}
