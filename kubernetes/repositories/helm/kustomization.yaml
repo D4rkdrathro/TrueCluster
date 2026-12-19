@@ -14,5 +14,4 @@ resources:
   - openebs.yaml
   - prometheus-community.yaml
   - skyhook-io.yaml
-  - stoat.yaml
   - truecharts.yaml
