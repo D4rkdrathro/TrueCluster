@@ -48,11 +48,9 @@ spec:
         secretKey: "${S3_SECRET_KEY}"
       smtp:
         host: ${CONFIG_EMAIL_SMTP}
-        port: 465
         username: ${CONFIG_EMAIL}
         password: ${CONFIG_EMAIL_PASS}
         from: ${CONFIG_EMAIL}
-#        replyTo: ${CONFIG_EMAIL}
         useTLS: true    
     service:
       livekit:
