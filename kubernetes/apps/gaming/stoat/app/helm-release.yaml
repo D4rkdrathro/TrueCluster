@@ -52,7 +52,7 @@ spec:
         username: ${CONFIG_EMAIL}
         password: ${CONFIG_EMAIL_PASS}
         from: ${CONFIG_EMAIL}
-        replyTo: ${CONFIG_EMAIL}
+#        replyTo: ${CONFIG_EMAIL}
         useTLS: true    
     service:
       livekit:
