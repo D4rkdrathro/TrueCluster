@@ -51,7 +51,7 @@ spec:
         port: 587
         username: ${CONFIG_EMAIL}
         password: ${CONFIG_EMAIL_PASS}
-        from: "OttvaultStoatChat"
+        from: ${CONFIG_EMAIL}
         replyTo: ${CONFIG_EMAIL}
         useTLS: true    
     service:
