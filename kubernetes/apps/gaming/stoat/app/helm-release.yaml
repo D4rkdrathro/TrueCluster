@@ -35,7 +35,7 @@ spec:
         encryptionKey: "${STOAT_ENCRYPTION_KEY}"
         livekitKey: "${STOAT_LIVEKIT_KEY}"
         livekitSecret: "${STOAT_LIVEKIT_SECRET}"
-#        tenorKey: "${STOAT_GIFBOX_KEY}"
+        tenorKey: "${STOAT_GIFBOX_KEY}"
         rabbitmqPassword: "${STOAT_RABBITMQ_PASSWORD}"
       registration:
         inviteCodes:
