@@ -65,3 +65,6 @@ spec:
         gatewayNamespace: envoy-gateway
         hostnames:
           - stoat.${DOMAIN_0}
+    assets:
+      repository: https://github.com/D4rkdrathro/whitelabel-assets.git
+      ref: "aa527791d6b3e6553bce167a73a95a4333e54436"
