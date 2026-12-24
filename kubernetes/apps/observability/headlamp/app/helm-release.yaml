@@ -41,7 +41,7 @@ spec:
             drop:
               - ALL
           privileged: false
-          readOnlyRootFilesystem: true
+          readOnlyRootFilesystem: false
           runAsGroup: 101
           runAsNonRoot: true
           runAsUser: 100
