@@ -119,6 +119,5 @@ spec:
     workload:
       main:
         podSpec:
-#          runtimeClassName: "nvidia"
           nodeSelector:
             nvidia.com/gpu.count: "1"
