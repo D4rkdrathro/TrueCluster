@@ -129,18 +129,18 @@ spec:
         cpu: 4000m
 
     workload:
-      main:
-        podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
-      collabora:
-        podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
+#      main:
+#        podSpec:
+#          nodeSelector:
+#            kubernetes.io/hostname: "k8s-control-1"
+#      collabora:
+#        podSpec:
+#          nodeSelector:
+#            kubernetes.io/hostname: "k8s-control-1"
       imaginary:
         podSpec:
-          nodeSelector:
-            kubernetes.io/hostname: "k8s-control-1"
+#          nodeSelector:
+#            kubernetes.io/hostname: "k8s-control-1"
           containers:
             imaginary:
               resources:
