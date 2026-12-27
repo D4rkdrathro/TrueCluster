@@ -8,7 +8,7 @@ spec:
   chart:
     spec:
       chart: gpu-operator
-      version: 26.3.1        # or newer; pin the exact version you pick
+      version: v26.3.3        # or newer; pin the exact version you pick
       sourceRef:
         kind: HelmRepository
         name: nvidia
