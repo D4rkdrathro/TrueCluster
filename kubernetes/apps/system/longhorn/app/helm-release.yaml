@@ -20,7 +20,7 @@ spec:
       # Matches the Talos UserVolumeConfig named longhorn.
       defaultDataPath: /var/mnt/longhorn
       # Increase to 3 for a multi-node cluster
-      defaultReplicaCount: "1"
+      defaultReplicaCount: "3"
       # Overprovisioning might be needed when using volsync
       storageOverProvisioningPercentage: "100000"
       # Automatically upgrade volume engines after a Longhorn upgrade,
