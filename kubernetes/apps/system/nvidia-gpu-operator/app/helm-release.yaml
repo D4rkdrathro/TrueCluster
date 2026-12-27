@@ -1,0 +1,41 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nvidia-gpu-operator
+  namespace: nvidia-gpu-operator
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: gpu-operator
+      version: 26.3.1        # or newer; pin the exact version you pick
+      sourceRef:
+        kind: HelmRepository
+        name: nvidia
+        namespace: flux-system
+      interval: 5m
+  install:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  values:
+    nfd:
+      enabled: false          # only if a kube-system NFD remains; see above
+    driver:
+      enabled: false
+    toolkit:
+      enabled: true
+      installDir: /var/lib/nvidia
+    cdi:
+      enabled: true
+      nriPluginEnabled: true
+    hostPaths:
+      driverInstallDir: /usr/local
+    devicePlugin:
+      config:
+        name: time-slicing-config
+        default: default
