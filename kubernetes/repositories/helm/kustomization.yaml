@@ -15,3 +15,4 @@ resources:
   - prometheus-community.yaml
   - skyhook-io.yaml
   - truecharts.yaml
+  - nvidia.yaml
