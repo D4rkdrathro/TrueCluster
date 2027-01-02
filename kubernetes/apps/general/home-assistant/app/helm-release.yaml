@@ -32,14 +32,6 @@ spec:
         secretKey: "${S3_SECRET_KEY}"
         encrKey: "${S3_ENCRYPTION_KEY}"
 
-    service:
-      main:
-        integrations:
-          metallb:
-            enabled: true
-        type: LoadBalancer
-        loadBalancerIP: ${HASS_LOADBALANCEIP}
-
     route:
       main:
         enabled: true
