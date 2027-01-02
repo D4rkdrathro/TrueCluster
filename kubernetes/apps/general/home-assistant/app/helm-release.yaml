@@ -33,17 +33,13 @@ spec:
         encrKey: "${S3_ENCRYPTION_KEY}"
 
     service:
-      floatinglb:
-        enabled: true
+      main:
         integrations:
           metallb:
             enabled: true
         type: LoadBalancer
         loadBalancerIP: ${HASS_LOADBALANCEIP}
-        ports:
-          floatinglb:
-            enabled: true
-            port: 8123
+
     route:
       main:
         enabled: true
